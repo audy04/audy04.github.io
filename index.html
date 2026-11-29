@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audrey Batchati — Cybersécurité</title>
+  <style>
+    :root {
+      --fond: #05080d;
+      --carte: #0b1118;
+      --bord: #1a2633;
+      --vert: #00ff9c;
+      --cyan: #00d9ff;
+      --texte: #c4d0dc;
+      --gris: #6b7c8f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: var(--fond);
+      background-image:
+        linear-gradient(rgba(0, 255, 156, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 156, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--texte);
+      line-height: 1.7;
+    }
+
+    /* Lignes de balayage subtiles */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0 1px, transparent 1px 3px);
+    }
+
+    .mono { font-family: Consolas, "Courier New", monospace; }
+
+    .conteneur { max-width: 860px; margin: 0 auto; padding: 60px 24px; position: relative; z-index: 1; }
+
+    /* ===== Terminal ===== */
+    .terminal {
+      background: var(--carte);
+      border: 1px solid var(--bord);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 255, 156, 0.08);
+      margin-bottom: 50px;
+    }
+
+    .barre {
+      background: #111a24;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--bord);
+    }
+
+    .barre span { width: 12px; height: 12px; border-radius: 50%; }
+    .barre span:nth-child(1) { background: #ff5f56; }
+    .barre span:nth-child(2) { background: #ffbd2e; }
+    .barre span:nth-child(3) { background: #27c93f; }
+    .barre p { margin-left: 10px; font-size: 0.8rem; color: var(--gris); }
+
+    .ecran { padding: 28px; font-size: 0.95rem; }
+
+    .prompt { color: var(--vert); }
+    .prompt b { color: var(--cyan); font-weight: normal; }
+
+    h1 {
+      font-size: 2.6rem;
+      color: #fff;
+      margin: 12px 0 4px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px rgba(0, 255, 156, 0.35);
+    }
+
+    #frappe { color: var(--vert); }
+
+    .curseur {
+      display: inline-block;
+      width: 9px;
+      height: 1.1em;
+      background: var(--vert);
+      vertical-align: middle;
+      animation: clignote 1s steps(1) infinite;
+    }
+
+    @keyframes clignote { 50% { opacity: 0; } }
+
+    /* ===== Sections ===== */
+    section { margin-bottom: 50px; }
+
+    h2 {
+      font-family: Consolas, monospace;
+      font-size: 1.05rem;
+      color: var(--vert);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2::before { content: "[>]"; color: var(--cyan); }
+    h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--bord), transparent); }
+
+    p { margin-bottom: 12px; }
+
+    /* Parcours */
+    .timeline { border-left: 2px solid var(--bord); padding-left: 24px; }
+
+    .etape { position: relative; margin-bottom: 26px; }
+
+    .etape::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--fond);
+      border: 2px solid var(--vert);
+      box-shadow: 0 0 8px var(--vert);
+    }
+
+    .etape .date { font-family: Consolas, monospace; font-size: 0.82rem; color: var(--cyan); }
+    .etape h3 { color: #fff; font-size: 1.05rem; margin: 2px 0 4px; }
+    .etape p { color: var(--gris); font-size: 0.92rem; margin: 0; }
+
+    /* Domaines */
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .bloc {
+      background: var(--carte);
+      border: 1px solid var(--bord);
+      border-radius: 6px;
+      padding: 18px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .bloc:hover { border-color: var(--vert); box-shadow: 0 0 18px rgba(0, 255, 156, 0.12); }
+
+    .bloc .num { font-family: Consolas, monospace; font-size: 0.75rem; color: var(--vert); }
+    .bloc h3 { color: #fff; font-size: 1rem; margin: 4px 0 6px; }
+    .bloc p { font-size: 0.9rem; color: var(--gris); margin: 0; }
+
+    /* Compétences */
+    .competences { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .competences span {
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--vert);
+      background: rgba(0, 255, 156, 0.05);
+      border: 1px solid rgba(0, 255, 156, 0.25);
+      padding: 5px 12px;
+      border-radius: 3px;
+    }
+
+    /* Contact */
+    .liens a {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      color: var(--texte);
+      text-decoration: none;
+      border: 1px solid var(--bord);
+      background: var(--carte);
+      padding: 9px 20px;
+      border-radius: 4px;
+      margin: 0 8px 8px 0;
+      transition: all 0.2s;
+    }
+
+    .liens a::before { content: "> "; color: var(--vert); }
+    .liens a:hover { border-color: var(--vert); color: var(--vert); box-shadow: 0 0 14px rgba(0, 255, 156, 0.2); }
+
+    footer {
+      font-family: Consolas, monospace;
+      border-top: 1px solid var(--bord);
+      padding-top: 20px;
+      font-size: 0.8rem;
+      color: var(--gris);
+    }
+  </style>
+</head>
+<body>
+  <div class="conteneur">
+
+    <!-- ===== En-tête terminal ===== -->
+    <div class="terminal mono">
+      <div class="barre">
+        <span></span><span></span><span></span>
+        <p>audrey@sec: ~</p>
+      </div>
+      <div class="ecran">
+        <p class="prompt">audrey@sec<b>:~$</b> whoami</p>
+        <h1>AUDREY BATCHATI</h1>
+        <p><span id="frappe"></span><span class="curseur"></span></p>
+      </div>
+    </div>
+
+    <!-- ===== À propos ===== -->
+    <section>
+      <h2>À propos</h2>
+      <p>
+        Étudiante en Master de cybersécurité, je m'intéresse particulièrement à la sécurité offensive,
+        à l'analyse des vulnérabilités et à la protection des systèmes d'information.
+      </p>
+      <p>
+        Forte d'une formation initiale en informatique et gestion, j'allie une compréhension
+        des enjeux techniques à une vision des besoins organisationnels. En parallèle de mes
+        études, je développe mes compétences pratiques à travers des plateformes d'entraînement,
+        des challenges CTF et des projets personnels.
+      </p>
+    </section>
+
+    <!-- ===== Parcours ===== -->
+    <section>
+      <h2>Parcours</h2>
+      <div class="timeline">
+        <div class="etape">
+          <p class="date">2026-Aujourd'hui</p>
+          <h3>Master en Cybersécurité</h3>
+          <p>IPNET — Sécurité des réseaux, pentest, sécurité des systèmes et des applications.</p>
+        </div>
+        <div class="etape">
+          <p class="date">2022 — 2025</p>
+          <h3>Informatique et Gestion</h3>
+          <p>IPNET — Bases de données, programmation, réseaux, gestion des systèmes d'information et gestion de projet IT .</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Domaines ===== -->
+    <section>
+      <h2>Domaines d'intérêt</h2>
+      <div class="grille">
+        <div class="bloc">
+          <p class="num">0x01</p>
+          <h3>Pentest &amp; sécurité offensive</h3>
+          <p>Tests d'intrusion, exploitation de vulnérabilités, élévation de privilèges.</p>
+        </div>
+        <div class="bloc">
+          <p class="num">0x02</p>
+          <h3>Sécurité web</h3>
+          <p>OWASP Top 10, injections, failles d'authentification et de logique.</p>
+        </div>
+        <div class="bloc">
+          <p class="num">0x03</p>
+          <h3>Réseaux &amp; systèmes</h3>
+          <p>Administration Linux, analyse de trafic, durcissement des systèmes.</p>
+        </div>
+        <div class="bloc">
+          <p class="num">0x04</p>
+          <h3>CTF</h3>
+          <p>Participation à des compétitions et résolution de challenges techniques.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Compétences ===== -->
+    <section>
+      <h2>Compétences &amp; outils</h2>
+      <div class="competences">
+        <span>Linux</span>
+        <span>Nmap</span>
+        <span>Burp Suite</span>
+        <span>Wireshark</span>
+        <span>Metasploit</span>
+        <span>Python</span>
+        <span>Bash</span>
+        <span>SQL</span>
+        <span>OWASP</span>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section>
+      <h2>Contact</h2>
+      <div class="liens">
+        <a href="https://github.com/audy04" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/audrey-batchati-361b05266/" target="_blank">LinkedIn</a>
+        <a href="mailto:audreybatchati@gmail.com">E-mail</a>
+      </div>
+    </section>
+
+    <footer>[ © 2026 Audrey Batchati ] — connexion sécurisée</footer>
+
+  </div>
+
+  <!-- Effet de frappe -->
+  <script>
+    const texte = "Étudiante en cybersécurité | Informatique & Gestion";
+    const cible = document.getElementById("frappe");
+    let i = 0;
+    (function taper() {
+      if (i < texte.length) {
+        cible.textContent += texte.charAt(i++);
+        setTimeout(taper, 55);
+      }
+    })();
+  </script>
+</body>
+</html>
