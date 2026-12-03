@@ -146,10 +146,20 @@
     <!-- ============ CONTENU (fenêtres du jeu + mode lecture) ============ -->
     <div class="reading" id="reading" hidden tabindex="-1">
       <div class="reading__head">
-        <p class="px reading__kicker">AUDREY.EXE — MODE LECTURE</p>
-        <p class="reading__headline" id="read-headline"></p>
-        <p id="read-intro"></p>
-        <button type="button" class="px-btn" id="btn-back-game">▶ Explorer en jeu</button>
+        <div class="rhero">
+          <div class="rhero__photo" id="read-photo" hidden></div>
+          <div class="rhero__main">
+            <p class="px reading__kicker">AUDREY.EXE — MODE LECTURE</p>
+            <p class="rhero__name" id="read-name"></p>
+            <p class="reading__headline" id="read-headline"></p>
+            <p id="read-intro"></p>
+            <div class="rhero__cta" id="read-cta">
+              <a class="px-btn rhero__primary" href="#contact" id="cta-contact">Me contacter</a>
+              <button type="button" class="px-btn" id="btn-back-game">▶ Explorer en jeu</button>
+            </div>
+          </div>
+        </div>
+        <ul class="rhero__kpis" id="read-kpis"></ul>
       </div>
 
       <section class="room" id="about" data-room="Le Bureau" data-label="À propos">
@@ -188,8 +198,6 @@
         <ul class="rows" id="platforms"></ul>
         <h3 class="sub px">COMPÉTITIONS</h3>
         <ul class="rows" id="competitions"></ul>
-        <h3 class="sub px">NIVEAU PAR CATÉGORIE</h3>
-        <ul class="bars" id="categories"></ul>
       </section>
 
       <section class="room" id="writeups" data-room="La Bibliothèque" data-label="Writeups">

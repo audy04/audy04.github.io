@@ -27,6 +27,7 @@ collections:
         file: "content/profile.json"
         fields:
           - { name: name, label: "Prénom / nom affiché", widget: string }
+          - { name: fullName, label: "Nom complet (haut du mode lecture)", widget: string, required: false }
           - { name: headline, label: "Accroche (entoure un mot d'*étoiles* pour le colorer)", widget: string }
           - { name: intro, label: "Texte d'introduction (haut de page)", widget: text }
           - { name: about, label: "Texte « À propos »", widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
@@ -146,14 +147,6 @@ collections:
               - { name: rank, label: "Classement (ex : 12e / 300)", widget: string }
               - { name: image, label: "Photo (facultatif, mise en avant)", widget: image, required: false }
               - { name: caption, label: "Légende de la photo", widget: string, required: false }
-          - name: categories
-            label: "Niveau par catégorie"
-            label_singular: "catégorie"
-            widget: list
-            summary: "{{fields.name}} : {{fields.level}}%"
-            fields:
-              - { name: name, label: "Catégorie", widget: string }
-              - { name: level, label: "Niveau (0 à 100)", widget: number, value_type: int, min: 0, max: 100 }
 
       # ---------------- WRITEUPS ----------------
       - name: writeups

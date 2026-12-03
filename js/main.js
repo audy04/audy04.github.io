@@ -9,7 +9,6 @@
   const { esc, safeUrl, slugify, md, highlight, loadJSON } = UI;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const PROJECT_LABELS = { tous: "Tout", offensif: "Offensif", defensif: "Défensif", infra: "Systèmes & réseaux", dev: "Développement" };
   const STATUS = [["obtenue", "OBTENUES"], ["en cours", "EN COURS"], ["prévue", "PRÉVUES"]];
   const ROOMS = ["about", "skills", "certifications", "projects", "ctf", "writeups", "contact"];
@@ -35,11 +34,29 @@
       $("#about-photo").hidden = false;
     }
     const stats = p.stats || {};
-    $("#about-cards").innerHTML = [
+    const kpis = [
       ...(p.education || []).map(e => `<li class="stat"><p class="stat__value">${esc(e.title)}</p><p class="stat__label">${[e.icon, e.subtitle].filter(Boolean).map(esc).join(" ")}</p></li>`),
       `<li class="stat"><p class="stat__value">${+stats.ctfPlayed || 0}+</p><p class="stat__label">CTF joués</p></li>`,
       `<li class="stat"><p class="stat__value">${+stats.challengesSolved || 0}+</p><p class="stat__label">Challenges résolus</p></li>`,
     ].join("");
+    $("#about-cards").innerHTML = kpis;
+
+    // haut du mode lecture : photo, nom complet, chiffres clés, boutons d'action
+    $("#read-name").textContent = p.fullName || p.name;
+    if (photo) {
+      $("#read-photo").innerHTML = `<img src="${esc(photo)}" alt="Photo de ${esc(p.fullName || p.name)}" />`;
+      $("#read-photo").hidden = false;
+    }
+    $("#read-kpis").innerHTML = kpis;
+    $$("#read-cta .rhero__extra").forEach(el => el.remove());
+    const extra = [];
+    const cvUrl = safeUrl(p.cv);
+    if (cvUrl) extra.push(`<a class="px-btn rhero__extra" href="${esc(cvUrl)}" target="_blank" rel="noopener">Mon CV</a>`);
+    (p.socials || []).filter(s => /linkedin|github/i.test(s.icon || s.name)).forEach(s => {
+      const url = safeUrl(s.url);
+      if (url) extra.push(`<a class="px-btn rhero__extra" href="${esc(url)}" ${linkAttrs(url)}>${esc(s.name)}</a>`);
+    });
+    $("#btn-back-game").insertAdjacentHTML("beforebegin", extra.join(""));
 
     const mail = $("#contact-mail");
     if (p.email) { mail.href = `mailto:${p.email}`; mail.textContent = p.email; } else mail.hidden = true;
@@ -137,21 +154,30 @@
     const pics = (ctf.competitions || []).filter(c => safeUrl(c.image));
     if (pics.length) $("#competitions").insertAdjacentHTML("beforebegin", `<div class="ctf-photos">${pics.map(c => `
       <figure class="ctf-photo">
-        <img src="${esc(safeUrl(c.image))}" alt="${esc(c.caption || c.name)}" loading="lazy" />
+        <a class="ctf-photo__link" href="${esc(safeUrl(c.image))}" target="_blank" rel="noopener" aria-label="Voir la photo en grand : ${esc(c.name)}"><img src="${esc(safeUrl(c.image))}" alt="${esc(c.caption || c.name)}" loading="lazy" /></a>
         <figcaption><b>${esc(c.rank)} · ${esc(c.name)}</b>${c.caption ? `<span>${esc(c.caption)}</span>` : ""}</figcaption>
       </figure>`).join("")}</div>`);
-    // jauge segmentée façon jeu vidéo (20 cases)
-    $("#categories").innerHTML = (ctf.categories || []).map(c => {
-      const lvl = clamp(Number(c.level) || 0, 0, 100), on = Math.round(lvl / 5);
-      return `<li>
-        <div class="bar__row"><span>${esc(c.name)}</span><span>${lvl}%</span></div>
-        <div class="bar" role="img" aria-label="${esc(c.name)} : ${lvl} %">${Array.from({ length: 20 }, (_, i) => `<i${i < on ? ' class="on"' : ""}></i>`).join("")}</div>
-      </li>`;
-    }).join("");
   }
 
   function renderWriteups(writeups) {
-    const sorted = [...writeups].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    // une seule carte vers le recueil de writeups (1re entrée du fichier),
+    // plus les writeups rédigés directement sur le site (champ « body »)
+    const hasBody = w => w.body && w.body.trim();
+    const hub = writeups.find(w => !hasBody(w) && safeUrl(w.url));
+    $$("#writeups .wcard").forEach(el => el.remove());
+    if (hub) {
+      const url = safeUrl(hub.url);
+      $("#writeups-list").insertAdjacentHTML("beforebegin", `
+        <a class="wcard" href="${esc(url)}" ${linkAttrs(url)}>
+          <span class="wcard__kicker">// WRITEUPS CTF</span>
+          <span class="wcard__title">${esc(hub.title)}</span>
+          <span class="wcard__meta">${[hub.ctf, hub.category, hub.difficulty].filter(Boolean).map(esc).join(" · ")}</span>
+          <span class="wcard__cta">Lire les writeups →</span>
+        </a>`);
+    }
+    const sorted = writeups.filter(hasBody).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    $("#writeups-list").hidden = !sorted.length;
+    if (!hub && !sorted.length) { $("#writeups-list").hidden = false; $("#writeups-list").innerHTML = '<li><p class="empty">Aucun writeup pour le moment.</p></li>'; return; }
     $("#writeups-list").innerHTML = sorted.map(w => {
       const href = w.body && w.body.trim() ? `writeup.html?w=${encodeURIComponent(slugify(w.title))}` : safeUrl(w.url) || "#";
       return `<li>
@@ -381,6 +407,12 @@
   $("#choose-read").addEventListener("click", chooseRead);
   $("#btn-read").addEventListener("click", () => mode === "read" ? chooseGame() : chooseRead());
   $("#btn-back-game").addEventListener("click", chooseGame);
+  // « Me contacter » : défile jusqu'au contact sans changer l'adresse (#lecture reste partageable)
+  $("#cta-contact").addEventListener("click", e => {
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("#contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
   $("#skip-read").addEventListener("click", e => { e.preventDefault(); chooseRead(); });
   $("#nav-name").addEventListener("click", e => { e.preventDefault(); setMode("landing"); });
   window.addEventListener("hashchange", () => {
