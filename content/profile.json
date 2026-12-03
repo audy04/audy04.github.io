@@ -1,0 +1,28 @@
+{
+  "name": "Audrey",
+  "headline": "Championne nationale de *CTF* & étudiante en *cybersécurité*.",
+  "intro": "En Master 1 Cybersécurité à IPNET Institute of Technology (Lomé), championne nationale du CTF Togo Cyber Arena 2026 avec mon équipe Z3N_ (meilleur score féminin) et certifiée ISO/IEC 27035 Incident Manager (PECB). Je protège les systèmes d'information : analyse des menaces, sécurisation des infrastructures, gestion des incidents et pratique des CTF.",
+  "about": "Titulaire d'une **licence professionnelle en Informatique et Gestion** (IPNET Institute of Technology, 2022 – 2025) et aujourd'hui en **Master 1 Cybersécurité**, je me consacre à la sécurité et à la défense des systèmes d'information : analyse des menaces, sécurisation des architectures, audit et **gestion des incidents** (ISO/IEC 27035).\n\nMon parcours mêle le terrain et le développement : un stage en **administration systèmes et réseaux chez ORABANK**, où j'ai sécurisé et automatisé des flux de données en environnement bancaire, puis la conception d'applications web où la sécurité des données est au cœur du projet (contrôle d'accès, gestion des rôles, traçabilité).\n\nJe m'entraîne au pentest en continu sur **TryHackMe, HackTheBox et Hackviser**. En novembre 2026, mon équipe **Z3N_** a remporté le **CTF national du Togo Cyber Arena**, organisé par l'Agence Nationale de la Cybersécurité (ANCy) avec l'appui de la GIZ : 1re place aux préqualifications, 1re place en finale, et pour moi le **meilleur score féminin** de la compétition. Plus tôt dans l'année, j'avais obtenu le prix **Best CyberBattle Woman** à l'IPNET Cyber Battle et terminé **5e au Togo** (en équipe) au CEDEAO Hackathon. Je prépare actuellement la certification **CAPT** (Certified Associate Penetration Tester).\n\nAux jeunes femmes qui hésitent encore à se lancer dans la cybersécurité : osez, votre place est aussi dans l'arène.\n\nEn dehors des écrans : lecture et handball.",
+  "photo": "assets/uploads/togo-cyber-arena-2026-audrey.jpg",
+  "cv": "",
+  "email": "audreybatchati@gmail.com",
+  "education": [
+    { "icon": "", "title": "Master 1", "subtitle": "Cybersécurité · IPNET" },
+    { "icon": "", "title": "Champions", "subtitle": "CTF national · Togo Cyber Arena 2026" },
+    { "icon": "", "title": "Best Woman", "subtitle": "Meilleur score féminin ×2" },
+    { "icon": "", "title": "ISO 27035", "subtitle": "Incident Manager · PECB" }
+  ],
+  "stats": { "ctfPlayed": 15, "challengesSolved": 120 },
+  "socials": [
+    { "name": "GitHub", "url": "https://github.com/audy04", "icon": "github" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/audrey-batchati-361b05266/", "icon": "linkedin" },
+    { "name": "TryHackMe", "url": "https://tryhackme.com/", "icon": "flag" },
+    { "name": "Email", "url": "mailto:audreybatchati@gmail.com", "icon": "mail" }
+  ],
+  "terminal": [
+    { "cmd": "whoami", "out": "L4dy_1n_bl4ck — audrey, équipe z3n_ · championne CTF national 2026 · M1 cybersécurité" },
+    { "cmd": "cat interests.txt", "out": "réponse aux incidents · pentest · SIEM · CTF · handball" },
+    { "cmd": "nmap -sV audrey.local", "out": "PORT     STATE  SERVICE\n22/tcp   open   curiosity\n443/tcp  open   incident-response\n1337/tcp open   ctf-player" },
+    { "cmd": "cat flag.txt", "out": "FLAG{m3rc1_d3_v1s1t3r_m0n_p0rtf0l10}" }
+  ]
+}

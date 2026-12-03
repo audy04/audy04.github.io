@@ -1,0 +1,10 @@
+{
+  "skills": [
+    { "title": "Réponse aux incidents", "icon": "", "items": ["ISO/IEC 27035", "Gestion des incidents", "SIEM", "Supervision réseau", "Contrôle d'intégrité (SHA-256)", "Continuité de service"] },
+    { "title": "Sécurité offensive", "icon": "", "items": ["Tests d'intrusion", "CTF", "TryHackMe", "HackTheBox", "Hackviser", "CAPT (en préparation)"] },
+    { "title": "Systèmes & réseaux", "icon": "", "items": ["Windows Server", "Linux (Ubuntu, Debian)", "Active Directory", "TCP/IP · DNS · DHCP", "VPN", "SFTP · FTP · Samba"] },
+    { "title": "Données", "icon": "", "items": ["SQL", "Oracle", "Extraction & CSV", "Automatisation de flux", "Gestion des accès et des rôles"] },
+    { "title": "Développement", "icon": "", "items": ["Vue.js", "Flutter", "Spring Boot", "Web design (2 ans)", "Intégration d'API", "Git"] },
+    { "title": "Gestion & langues", "icon": "", "items": ["Gestion de projet", "Analyse d'affaires (1 an)", "Travail en équipe", "Français (avancé)", "Anglais (courant)"] }
+  ]
+}

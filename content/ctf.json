@@ -1,0 +1,20 @@
+{
+  "platforms": [
+    { "name": "TryHackMe", "url": "https://tryhackme.com/", "stat": "Pre Security ✓", "detail": "Learning path terminé (janv. 2026)" },
+    { "name": "HackTheBox", "url": "https://app.hackthebox.com/", "stat": "Actif", "detail": "Entraînement au pentest" },
+    { "name": "Hackviser", "url": "https://hackviser.com/", "stat": "CAPT", "detail": "Certification en préparation" }
+  ],
+  "competitions": [
+    { "name": "Togo Cyber Arena 2026 — CTF national", "date": "19 – 20 nov. 2026 · ANCy / GIZ", "team": "Équipe Z3N_ · meilleur score féminin", "rank": "1re place", "image": "assets/uploads/togo-cyber-arena-2026-equipe.jpg", "caption": "Remise du 1er prix « Champion du CTF national » à l'équipe Z3N_ — Lomé, 20 novembre 2026" },
+    { "name": "IPNET Cyber Battle 2026 (3e édition)", "date": "22 – 23 août 2026", "team": "Prix spécial Best CyberBattle Woman", "rank": "1re participante", "image": "assets/uploads/best-cyber-battle-woman-2026.jpg", "caption": "Prix spécial Best Cyber Battle Woman : meilleur score parmi les participantes" },
+    { "name": "CEDEAO / ECOWAS Hackathon 2026", "date": "2026", "team": "Équipe Root Access TG", "rank": "5e au Togo", "image": "assets/uploads/ecowas-hackathon-2026-classement.jpg", "caption": "Classement final : Root Access TG 5e, à égalité de points (14 150) avec les 4 premières équipes" }
+  ],
+  "categories": [
+    { "name": "Web", "level": 80 },
+    { "name": "Forensics", "level": 70 },
+    { "name": "Crypto", "level": 55 },
+    { "name": "OSINT", "level": 75 },
+    { "name": "Reverse", "level": 45 },
+    { "name": "Pwn", "level": 35 }
+  ]
+}

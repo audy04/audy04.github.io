@@ -1,0 +1,12 @@
+{
+  "certifications": [
+    { "name": "Champions du CTF national (équipe Z3N_) & meilleur score féminin", "issuer": "Togo Cyber Arena 2026 — ANCy", "date": "Novembre 2026", "status": "obtenue", "url": "", "file": "", "image": "assets/uploads/togo-cyber-arena-2026-equipe.jpg" },
+    { "name": "ISO/IEC 27035 Provisional Incident Manager (Lead Incident Manager)", "issuer": "PECB", "date": "Juillet 2026", "status": "obtenue", "url": "", "file": "", "image": "assets/uploads/certs/pecb-iso27035-incident-manager.jpg" },
+    { "name": "Best CyberBattle Woman — Prix spécial", "issuer": "IPNET Cyber Battle 2026", "date": "Août 2026", "status": "obtenue", "url": "", "file": "", "image": "assets/uploads/certs/best-cyber-battle-woman-diplome.jpg" },
+    { "name": "Pre Security — Learning Path", "issuer": "TryHackMe", "date": "Janvier 2026", "status": "obtenue", "url": "https://tryhackme.com/certificate/THM-HXVB6SJKB3", "file": "", "image": "assets/uploads/certs/tryhackme-pre-security.jpg" },
+    { "name": "Duolingo English Test", "issuer": "Duolingo", "date": "2026", "status": "obtenue", "url": "", "file": "", "image": "" },
+    { "name": "JavaScript Essentials 1 (JSE)", "issuer": "Cisco Networking Academy", "date": "Mai 2023", "status": "obtenue", "url": "", "file": "", "image": "" },
+    { "name": "CCSK v4.1 Foundation Training", "issuer": "Cloud Security Alliance", "date": "Février 2023", "status": "obtenue", "url": "", "file": "", "image": "" },
+    { "name": "CAPT — Certified Associate Penetration Tester", "issuer": "Hackviser", "date": "2026", "status": "en cours", "url": "", "file": "", "image": "" }
+  ]
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin (aperçu local) — Portfolio</title>
+  <style>
+    #preview-badge {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 99999;
+      font: 600 13px/1.3 system-ui, sans-serif; color: #031a10; background: #00ffa3;
+      padding: 8px 16px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="preview-badge">👀 Mode aperçu local : les modifications ne sont pas enregistrées</div>
+  <script>
+    // Cette page ne sert qu'en local : en ligne, on renvoie vers le vrai admin
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace("./");
+    window.CMS_MANUAL_INIT = true;
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.18.0/dist/decap-cms.js"
+          integrity="sha384-Vu0vdYOBhK+2KywHCtNZ9sCqpzkwx358AT6pCSg8om/clLoDzpWYF41jrtEk/WMM"
+          crossorigin="anonymous"></script>
+  <script>
+    (async () => {
+      // Charge le contenu actuel du site dans un dépôt "en mémoire"
+      const files = ["profile", "skills", "certifications", "projects", "ctf", "writeups"];
+      const content = {};
+      await Promise.all(files.map(async n => {
+        const res = await fetch(`../content/${n}.json`, { cache: "no-cache" });
+        content[`${n}.json`] = { content: await res.text() };
+      }));
+      window.repoFiles = { content, assets: { uploads: {} } };
+
+      // Même configuration que le vrai admin (config.yml), mais sans GitHub
+      CMS.init({ config: { backend: { name: "test-repo" } } });
+    })();
+  </script>
+</body>
+</html>

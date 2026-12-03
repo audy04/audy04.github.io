@@ -1,315 +1,230 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audrey Batchati — Cybersécurité</title>
-  <style>
-    :root {
-      --fond: #05080d;
-      --carte: #0b1118;
-      --bord: #1a2633;
-      --vert: #00ff9c;
-      --cyan: #00d9ff;
-      --texte: #c4d0dc;
-      --gris: #6b7c8f;
-    }
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audrey — Cybersécurité & CTF</title>
+  <meta name="description" content="Portfolio d'Audrey, étudiante en Master Cybersécurité et joueuse de CTF — à visiter comme un jeu vidéo en 3D." />
+  <meta name="theme-color" content="#15141f" />
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background-color: var(--fond);
-      background-image:
-        linear-gradient(rgba(0, 255, 156, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 156, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      color: var(--texte);
-      line-height: 1.7;
-    }
-
-    /* Lignes de balayage subtiles */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0 1px, transparent 1px 3px);
-    }
-
-    .mono { font-family: Consolas, "Courier New", monospace; }
-
-    .conteneur { max-width: 860px; margin: 0 auto; padding: 60px 24px; position: relative; z-index: 1; }
-
-    /* ===== Terminal ===== */
-    .terminal {
-      background: var(--carte);
-      border: 1px solid var(--bord);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 0 40px rgba(0, 255, 156, 0.08);
-      margin-bottom: 50px;
-    }
-
-    .barre {
-      background: #111a24;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--bord);
-    }
-
-    .barre span { width: 12px; height: 12px; border-radius: 50%; }
-    .barre span:nth-child(1) { background: #ff5f56; }
-    .barre span:nth-child(2) { background: #ffbd2e; }
-    .barre span:nth-child(3) { background: #27c93f; }
-    .barre p { margin-left: 10px; font-size: 0.8rem; color: var(--gris); }
-
-    .ecran { padding: 28px; font-size: 0.95rem; }
-
-    .prompt { color: var(--vert); }
-    .prompt b { color: var(--cyan); font-weight: normal; }
-
-    h1 {
-      font-size: 2.6rem;
-      color: #fff;
-      margin: 12px 0 4px;
-      letter-spacing: 2px;
-      text-shadow: 0 0 12px rgba(0, 255, 156, 0.35);
-    }
-
-    #frappe { color: var(--vert); }
-
-    .curseur {
-      display: inline-block;
-      width: 9px;
-      height: 1.1em;
-      background: var(--vert);
-      vertical-align: middle;
-      animation: clignote 1s steps(1) infinite;
-    }
-
-    @keyframes clignote { 50% { opacity: 0; } }
-
-    /* ===== Sections ===== */
-    section { margin-bottom: 50px; }
-
-    h2 {
-      font-family: Consolas, monospace;
-      font-size: 1.05rem;
-      color: var(--vert);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    h2::before { content: "[>]"; color: var(--cyan); }
-    h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--bord), transparent); }
-
-    p { margin-bottom: 12px; }
-
-    /* Parcours */
-    .timeline { border-left: 2px solid var(--bord); padding-left: 24px; }
-
-    .etape { position: relative; margin-bottom: 26px; }
-
-    .etape::before {
-      content: "";
-      position: absolute;
-      left: -31px;
-      top: 6px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--fond);
-      border: 2px solid var(--vert);
-      box-shadow: 0 0 8px var(--vert);
-    }
-
-    .etape .date { font-family: Consolas, monospace; font-size: 0.82rem; color: var(--cyan); }
-    .etape h3 { color: #fff; font-size: 1.05rem; margin: 2px 0 4px; }
-    .etape p { color: var(--gris); font-size: 0.92rem; margin: 0; }
-
-    /* Domaines */
-    .grille {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .bloc {
-      background: var(--carte);
-      border: 1px solid var(--bord);
-      border-radius: 6px;
-      padding: 18px;
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-
-    .bloc:hover { border-color: var(--vert); box-shadow: 0 0 18px rgba(0, 255, 156, 0.12); }
-
-    .bloc .num { font-family: Consolas, monospace; font-size: 0.75rem; color: var(--vert); }
-    .bloc h3 { color: #fff; font-size: 1rem; margin: 4px 0 6px; }
-    .bloc p { font-size: 0.9rem; color: var(--gris); margin: 0; }
-
-    /* Compétences */
-    .competences { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .competences span {
-      font-family: Consolas, monospace;
-      font-size: 0.85rem;
-      color: var(--vert);
-      background: rgba(0, 255, 156, 0.05);
-      border: 1px solid rgba(0, 255, 156, 0.25);
-      padding: 5px 12px;
-      border-radius: 3px;
-    }
-
-    /* Contact */
-    .liens a {
-      display: inline-block;
-      font-family: Consolas, monospace;
-      color: var(--texte);
-      text-decoration: none;
-      border: 1px solid var(--bord);
-      background: var(--carte);
-      padding: 9px 20px;
-      border-radius: 4px;
-      margin: 0 8px 8px 0;
-      transition: all 0.2s;
-    }
-
-    .liens a::before { content: "> "; color: var(--vert); }
-    .liens a:hover { border-color: var(--vert); color: var(--vert); box-shadow: 0 0 14px rgba(0, 255, 156, 0.2); }
-
-    footer {
-      font-family: Consolas, monospace;
-      border-top: 1px solid var(--bord);
-      padding-top: 20px;
-      font-size: 0.8rem;
-      color: var(--gris);
-    }
-  </style>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <div class="conteneur">
+<body data-mode="landing">
+  <a class="skip" href="#lecture" id="skip-read">Lire le portfolio directement</a>
 
-    <!-- ===== En-tête terminal ===== -->
-    <div class="terminal mono">
-      <div class="barre">
-        <span></span><span></span><span></span>
-        <p>audrey@sec: ~</p>
+  <!-- ============ BARRE DU HAUT ============ -->
+  <header class="hud">
+    <a class="hud__logo px" href="#" id="nav-name" title="Retour à l'accueil">AUDREY<span>.EXE</span></a>
+    <p class="hud__flags px game-only" id="flags" title="Flags trouvés : un par lieu visité"><span class="flag-ico" aria-hidden="true"></span><span id="flags-count">0/7</span></p>
+    <nav class="hud__actions" aria-label="Actions">
+      <button type="button" class="px-btn px-btn--icon game-only" id="btn-sound" aria-pressed="true" aria-label="Couper le son" title="Son">
+        <svg class="ico-sound-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5h3l4-4v14l-4-4H1zM10 5h1v1h1v4h-1v1h-1zM12 3h1v1h1v8h-1v1h-1v-1h1V4h-1z"/></svg>
+        <svg class="ico-sound-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5h3l4-4v14l-4-4H1zM10 5h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z"/></svg>
+      </button>
+      <button type="button" class="px-btn game-only" id="btn-menu" aria-haspopup="dialog">Carte</button>
+      <button type="button" class="px-btn mode-only" id="btn-read">Mode lecture</button>
+      <button type="button" class="px-btn px-btn--icon theme-toggle" aria-label="Passer en mode jour / nuit" title="Jour / nuit">
+        <svg class="theme-toggle__sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM5 4h6v1h1v6h-1v1H5v-1H4V5h1z"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1H8v1H7v2H6v6h1v2h1v1h3v1h2v1H6v-1H4v-1H3v-2H2V5h1V3h1V2h2z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ ACCUEIL : LE VISITEUR CHOISIT SON MODE ============ -->
+    <section class="landing" id="landing" aria-labelledby="hero-name">
+      <!-- réseau animé : paquets de données, pare-feux, intrusions bloquées (js/landing.js) -->
+      <canvas class="landing__canvas" id="net-canvas" aria-hidden="true"></canvas>
+      <button type="button" class="landing__theme theme-toggle" aria-label="Basculer entre mode clair et sombre" title="Mode clair / sombre">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+
+      <div class="landing__inner">
+        <!-- message de bienvenue (animé par js/landing.js) : il s'efface quand les cartes arrivent -->
+        <div class="welcome-wrap" id="welcome-wrap"><div class="welcome-wrap__in">
+        <h1 class="welcome" id="hero-name">
+          <span class="welcome__hi" id="welcome-hi">Bienvenue sur le portfolio de</span>
+          <span class="welcome__name">
+            <span class="welcome__civ">Mlle</span>
+            <span class="welcome__last" id="welcome-last" data-text="BATCHATI">BATCHATI</span>
+            <span class="welcome__first" id="welcome-first">Mum Audrey</span>
+          </span>
+        </h1>
+        <p class="welcome__tag"><span class="landing__dot"></span>Cybersécurité · CTF · Sécurité offensive</p>
+        </div></div>
+        <!-- conservés (cachés) : réutilisés par la salle d'accueil du jeu -->
+        <p id="hero-headline" hidden></p>
+        <p id="hero-intro" hidden></p>
+
+        <h2 class="landing__question">Comment veux-tu découvrir mon portfolio ?</h2>
+        <div class="choices" id="choices">
+          <button type="button" class="choice" id="choose-game">
+            <span class="choice__mod" aria-hidden="true"><i></i>Module 01 · Interactif</span>
+            <span class="choice__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.4 1.9L9 15h6l1.6 1.9A3 3 0 0 0 22 15l-.7-6.4A4 4 0 0 0 17.3 5Z"/></svg>
+            </span>
+            <span class="choice__title">Explorer en jeu</span>
+            <span class="choice__text">Visite mon QG en 3D, discute avec les personnages et récupère les 7 flags cachés dans les salles.</span>
+            <span class="choice__meta">≈ 5 min · clavier, souris ou écran tactile</span>
+            <span class="choice__cta">Lancer le jeu <span class="choice__arrow" aria-hidden="true">→</span><kbd>1</kbd></span>
+          </button>
+          <button type="button" class="choice choice--read" id="choose-read">
+            <span class="choice__mod" aria-hidden="true"><i></i>Module 02 · Dossier</span>
+            <span class="choice__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            </span>
+            <span class="choice__title">Lire le portfolio</span>
+            <span class="choice__text">La version classique : parcours, compétences, projets, certifications et CTF sur une seule page.</span>
+            <span class="choice__meta">≈ 2 min · idéal pour les recruteurs</span>
+            <span class="choice__cta">Lire maintenant <span class="choice__arrow" aria-hidden="true">→</span><kbd>2</kbd></span>
+          </button>
+          <!-- éclair + flash quand les deux cartes se croisent -->
+          <svg class="bolt" id="bolt" viewBox="-80 -170 160 340" aria-hidden="true"><path class="bolt__glow" d=""/><path class="bolt__core" d=""/></svg>
+          <span class="flash" id="flash" aria-hidden="true"></span>
+        </div>
+        <p class="landing__load" id="load-status" aria-live="polite"></p>
+        <p class="landing__note">Tu pourras changer de mode à tout moment · raccourcis <kbd>1</kbd> et <kbd>2</kbd></p>
       </div>
-      <div class="ecran">
-        <p class="prompt">audrey@sec<b>:~$</b> whoami</p>
-        <h1>AUDREY BATCHATI</h1>
-        <p><span id="frappe"></span><span class="curseur"></span></p>
+    </section>
+
+    <!-- ============ LE JEU (chargé seulement si le visiteur choisit de jouer) ============ -->
+    <div class="game" id="game" hidden>
+      <canvas id="game-canvas" aria-label="QG d'Audrey en 3D : déplace le personnage pour explorer le portfolio"></canvas>
+      <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+      <p class="prompt" id="prompt" hidden></p>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+      <div class="mission" id="mission" aria-live="polite"></div>
+      <div class="clue" id="clue" role="status" aria-live="assertive"></div>
+
+      <!-- carte de victoire (fin de l'opération ZERO-DAY) -->
+      <div class="victory" id="victory" hidden>
+        <div class="victory__rain" aria-hidden="true"></div>
+        <div class="victory__card" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+          <div class="victory__badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="64" height="64"><path d="M32 4 54 12v18c0 14-9.5 24.5-22 30C19.5 54.5 10 44 10 30V12z" fill="none" stroke="currentColor" stroke-width="3"/><path d="m21 32 8 8 15-17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="victory__tag">Opération ZERO-DAY · terminée</p>
+          <h2 class="victory__title" id="victory-title">Félicitations&nbsp;!</h2>
+          <p class="victory__sub">Mission accomplie</p>
+          <p class="victory__text">Tu as démasqué SHADOW, isolé le serveur compromis et sécurisé le QG d'Audrey.</p>
+          <ul class="victory__stats" id="victory-stats"></ul>
+          <div class="victory__actions">
+            <button type="button" class="victory__btn victory__btn--ghost" id="victory-restart">↺ Recommencer</button>
+            <button type="button" class="victory__btn" id="victory-read">Passer en mode lecture →</button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- ===== À propos ===== -->
-    <section>
-      <h2>À propos</h2>
-      <p>
-        Étudiante en Master de cybersécurité, je m'intéresse particulièrement à la sécurité offensive,
-        à l'analyse des vulnérabilités et à la protection des systèmes d'information.
-      </p>
-      <p>
-        Forte d'une formation initiale en informatique et gestion, j'allie une compréhension
-        des enjeux techniques à une vision des besoins organisationnels. En parallèle de mes
-        études, je développe mes compétences pratiques à travers des plateformes d'entraînement,
-        des challenges CTF et des projets personnels.
-      </p>
-    </section>
-
-    <!-- ===== Parcours ===== -->
-    <section>
-      <h2>Parcours</h2>
-      <div class="timeline">
-        <div class="etape">
-          <p class="date">2026-Aujourd'hui</p>
-          <h3>Master en Cybersécurité</h3>
-          <p>IPNET — Sécurité des réseaux, pentest, sécurité des systèmes et des applications.</p>
+    <!-- ============ FENÊTRE DE DIALOGUE (contenu d'une salle) ============ -->
+    <div class="dialog" id="dialog" hidden>
+      <div class="dialog__box px-box" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <div class="dialog__head">
+          <h2 id="dialog-title"></h2>
+          <button type="button" class="px-btn" id="dialog-close" aria-label="Fermer (Échap)">✕</button>
         </div>
-        <div class="etape">
-          <p class="date">2022 — 2025</p>
-          <h3>Informatique et Gestion</h3>
-          <p>IPNET — Bases de données, programmation, réseaux, gestion des systèmes d'information et gestion de projet IT .</p>
-        </div>
+        <div class="dialog__body" id="dialog-body" tabindex="-1"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- ===== Domaines ===== -->
-    <section>
-      <h2>Domaines d'intérêt</h2>
-      <div class="grille">
-        <div class="bloc">
-          <p class="num">0x01</p>
-          <h3>Pentest &amp; sécurité offensive</h3>
-          <p>Tests d'intrusion, exploitation de vulnérabilités, élévation de privilèges.</p>
+    <!-- ============ CARTE / MENU ============ -->
+    <div class="dialog" id="menu" hidden>
+      <div class="dialog__box dialog__box--small px-box" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+        <div class="dialog__head">
+          <h2 id="menu-title">Carte du QG</h2>
+          <button type="button" class="px-btn" id="menu-close" aria-label="Fermer (Échap)">✕</button>
         </div>
-        <div class="bloc">
-          <p class="num">0x02</p>
-          <h3>Sécurité web</h3>
-          <p>OWASP Top 10, injections, failles d'authentification et de logique.</p>
-        </div>
-        <div class="bloc">
-          <p class="num">0x03</p>
-          <h3>Réseaux &amp; systèmes</h3>
-          <p>Administration Linux, analyse de trafic, durcissement des systèmes.</p>
-        </div>
-        <div class="bloc">
-          <p class="num">0x04</p>
-          <h3>CTF</h3>
-          <p>Participation à des compétitions et résolution de challenges techniques.</p>
-        </div>
+        <ul class="menu-list" id="menu-list"></ul>
       </div>
-    </section>
+    </div>
 
-    <!-- ===== Compétences ===== -->
-    <section>
-      <h2>Compétences &amp; outils</h2>
-      <div class="competences">
-        <span>Linux</span>
-        <span>Nmap</span>
-        <span>Burp Suite</span>
-        <span>Wireshark</span>
-        <span>Metasploit</span>
-        <span>Python</span>
-        <span>Bash</span>
-        <span>SQL</span>
-        <span>OWASP</span>
+    <!-- ============ CONTENU (fenêtres du jeu + mode lecture) ============ -->
+    <div class="reading" id="reading" hidden tabindex="-1">
+      <div class="reading__head">
+        <p class="px reading__kicker">AUDREY.EXE — MODE LECTURE</p>
+        <p class="reading__headline" id="read-headline"></p>
+        <p id="read-intro"></p>
+        <button type="button" class="px-btn" id="btn-back-game">▶ Explorer en jeu</button>
       </div>
-    </section>
 
-    <!-- ===== Contact ===== -->
-    <section>
-      <h2>Contact</h2>
-      <div class="liens">
-        <a href="https://github.com/audy04" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/audrey-batchati-361b05266/" target="_blank">LinkedIn</a>
-        <a href="mailto:audreybatchati@gmail.com">E-mail</a>
-      </div>
-    </section>
+      <section class="room" id="about" data-room="Le Bureau" data-label="À propos">
+        <h2 class="room__title px">À PROPOS</h2>
+        <div class="about">
+          <div class="about__text">
+            <div class="about__photo" id="about-photo" hidden></div>
+            <div id="about-text"></div>
+          </div>
+          <ul class="stats" id="about-cards"></ul>
+        </div>
+      </section>
 
-    <footer>[ © 2026 Audrey Batchati ] — connexion sécurisée</footer>
+      <section class="room" id="skills" data-room="L'Atelier" data-label="Compétences">
+        <h2 class="room__title px">COMPÉTENCES</h2>
+        <p class="room__lead">La boîte à outils : tout ce qui me sert à attaquer, défendre et construire.</p>
+        <div class="tools" id="skills-grid"></div>
+      </section>
 
-  </div>
+      <section class="room" id="certifications" data-room="La Salle des trophées" data-label="Certifications">
+        <h2 class="room__title px">CERTIFICATIONS</h2>
+        <div class="certs" id="certs-grid"></div>
+      </section>
 
-  <!-- Effet de frappe -->
-  <script>
-    const texte = "Étudiante en cybersécurité | Informatique & Gestion";
-    const cible = document.getElementById("frappe");
-    let i = 0;
-    (function taper() {
-      if (i < texte.length) {
-        cible.textContent += texte.charAt(i++);
-        setTimeout(taper, 55);
-      }
-    })();
-  </script>
+      <section class="room" id="projects" data-room="Le Labo" data-label="Projets">
+        <h2 class="room__title px">PROJETS</h2>
+        <p class="room__lead">Ce que je construis, casse et répare pour apprendre.</p>
+        <div class="filters" id="project-filters" role="tablist"></div>
+        <div class="cards" id="projects-grid"></div>
+      </section>
+
+      <section class="room" id="ctf" data-room="L'Arène CTF" data-label="CTF">
+        <h2 class="room__title px">CTF</h2>
+        <p class="room__lead">Les CTF sont des compétitions où l'on exploite des failles pour récupérer des « flags ».</p>
+        <h3 class="sub px">PLATEFORMES</h3>
+        <ul class="rows" id="platforms"></ul>
+        <h3 class="sub px">COMPÉTITIONS</h3>
+        <ul class="rows" id="competitions"></ul>
+        <h3 class="sub px">NIVEAU PAR CATÉGORIE</h3>
+        <ul class="bars" id="categories"></ul>
+      </section>
+
+      <section class="room" id="writeups" data-room="La Bibliothèque" data-label="Writeups">
+        <h2 class="room__title px">WRITEUPS</h2>
+        <p class="room__lead">Mes rapports de challenges : de la faille trouvée à la solution, étape par étape.</p>
+        <ul class="rows" id="writeups-list"></ul>
+      </section>
+
+      <section class="room" id="contact" data-room="La boîte aux lettres" data-label="Contact">
+        <h2 class="room__title px">CONTACT</h2>
+        <p class="room__lead">Une question, un projet, une équipe CTF à monter ? Ma boîte mail est ouverte.</p>
+        <a class="contact__mail" id="contact-mail" href="#"></a>
+        <p class="contact__socials" id="socials"></p>
+        <form class="term" id="contact-form" novalidate>
+          <p class="term__line"><b>visiteur@qg</b>:~$ ./envoyer_message.sh</p>
+          <div class="term__field"><label for="name">nom&gt;</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
+          <div class="term__field"><label for="email">email&gt;</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
+          <div class="term__field"><label for="message">msg&gt;</label><textarea id="message" name="message" rows="4" required></textarea></div>
+          <button type="submit" class="px-btn">[ Entrée ] envoyer</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+        <p class="contact__ethics">Aucun test sans autorisation écrite du propriétaire du système.</p>
+      </section>
+
+      <footer class="reading__foot">
+        <p><span id="footer-name">Audrey</span> · <span id="year"></span> · psst, essaie le Konami code</p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reading.js"></script>
 </body>
 </html>

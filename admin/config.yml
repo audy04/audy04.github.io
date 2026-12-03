@@ -1,0 +1,175 @@
+# =========================================================
+#  CONFIGURATION DE L'ADMIN (Decap CMS)
+# =========================================================
+backend:
+  name: github
+  repo: audy04/audy04.github.io
+  branch: main
+  commit_messages:
+    update: "Admin : mise à jour de {{slug}}"
+    uploadMedia: "Admin : ajout du fichier {{path}}"
+    deleteMedia: "Admin : suppression du fichier {{path}}"
+
+locale: fr
+
+# Où sont rangés les fichiers que tu charges (images, PDF, CV…)
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: contenu
+    label: "Contenu du portfolio"
+    editor: { preview: false }
+    files:
+      # ---------------- PROFIL ----------------
+      - name: profile
+        label: "Profil, À propos & CV"
+        file: "content/profile.json"
+        fields:
+          - { name: name, label: "Prénom / nom affiché", widget: string }
+          - { name: headline, label: "Accroche (entoure un mot d'*étoiles* pour le colorer)", widget: string }
+          - { name: intro, label: "Texte d'introduction (haut de page)", widget: text }
+          - { name: about, label: "Texte « À propos »", widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+          - { name: photo, label: "Photo de profil", widget: image, required: false }
+          - { name: cv, label: "CV (PDF)", widget: file, required: false }
+          - { name: email, label: "Email de contact", widget: string }
+          - name: education
+            label: "Formations (cartes À propos)"
+            label_singular: "formation"
+            widget: list
+            summary: "{{fields.title}} — {{fields.subtitle}}"
+            fields:
+              - { name: icon, label: "Icône (facultatif)", widget: string, required: false, default: "" }
+              - { name: title, label: "Titre", widget: string }
+              - { name: subtitle, label: "Sous-titre", widget: string }
+          - name: stats
+            label: "Statistiques"
+            widget: object
+            fields:
+              - { name: ctfPlayed, label: "Nombre de CTF joués", widget: number, value_type: int }
+              - { name: challengesSolved, label: "Nombre de challenges résolus", widget: number, value_type: int }
+          - name: socials
+            label: "Réseaux sociaux"
+            label_singular: "lien"
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: "Nom", widget: string }
+              - { name: url, label: "Lien (mailto:… pour un email)", widget: string }
+              - { name: icon, label: "Icône", widget: select, options: [github, linkedin, flag, mail, external] }
+          - name: terminal
+            label: "Lignes du terminal animé"
+            label_singular: "ligne"
+            widget: list
+            summary: "$ {{fields.cmd}}"
+            fields:
+              - { name: cmd, label: "Commande", widget: string }
+              - { name: out, label: "Résultat affiché", widget: text }
+
+      # ---------------- COMPÉTENCES ----------------
+      - name: skills
+        label: "Compétences"
+        file: "content/skills.json"
+        fields:
+          - name: skills
+            label: "Catégories de compétences"
+            label_singular: "catégorie"
+            widget: list
+            summary: "{{fields.icon}} {{fields.title}}"
+            fields:
+              - { name: title, label: "Titre", widget: string }
+              - { name: icon, label: "Icône (facultatif)", widget: string, required: false }
+              - { name: items, label: "Compétences (séparées par des virgules)", widget: list }
+
+      # ---------------- CERTIFICATIONS ----------------
+      - name: certifications
+        label: "Certifications"
+        file: "content/certifications.json"
+        fields:
+          - name: certifications
+            label: "Certifications"
+            label_singular: "certification"
+            widget: list
+            summary: "{{fields.name}} — {{fields.status}}"
+            fields:
+              - { name: name, label: "Nom de la certification", widget: string }
+              - { name: issuer, label: "Organisme", widget: string }
+              - { name: date, label: "Date (ex : 2026, Objectif 2027)", widget: string }
+              - { name: status, label: "Statut", widget: select, options: ["obtenue", "en cours", "prévue"], default: "obtenue" }
+              - { name: image, label: "Image du certificat (affichée en carte)", widget: image, required: false }
+              - { name: file, label: "Attestation (PDF ou image)", widget: file, required: false }
+              - { name: url, label: "Lien de vérification (Credly…)", widget: string, required: false }
+
+      # ---------------- PROJETS ----------------
+      - name: projects
+        label: "Projets"
+        file: "content/projects.json"
+        fields:
+          - name: projects
+            label: "Projets"
+            label_singular: "projet"
+            widget: list
+            summary: "{{fields.title}} ({{fields.category}})"
+            fields:
+              - { name: title, label: "Titre", widget: string }
+              - { name: description, label: "Description", widget: text }
+              - { name: category, label: "Catégorie", widget: select, options: [{ label: "Offensif", value: "offensif" }, { label: "Défensif", value: "defensif" }, { label: "Systèmes & réseaux", value: "infra" }, { label: "Développement", value: "dev" }] }
+              - { name: tags, label: "Technologies (séparées par des virgules)", widget: list }
+              - { name: image, label: "Image / capture d'écran", widget: image, required: false }
+              - { name: github, label: "Lien GitHub", widget: string, required: false }
+              - { name: demo, label: "Lien démo / article", widget: string, required: false }
+
+      # ---------------- CTF ----------------
+      - name: ctf
+        label: "CTF (plateformes, compétitions, niveaux)"
+        file: "content/ctf.json"
+        fields:
+          - name: platforms
+            label: "Plateformes"
+            label_singular: "plateforme"
+            widget: list
+            summary: "{{fields.name}} — {{fields.stat}}"
+            fields:
+              - { name: name, label: "Nom", widget: string }
+              - { name: url, label: "Lien vers ton profil", widget: string }
+              - { name: stat, label: "Stat principale (ex : 1250 pts)", widget: string }
+              - { name: detail, label: "Détail (ex : Top 5%)", widget: string }
+          - name: competitions
+            label: "Compétitions"
+            label_singular: "compétition"
+            widget: list
+            summary: "{{fields.name}} — {{fields.rank}}"
+            fields:
+              - { name: name, label: "Nom du CTF", widget: string }
+              - { name: date, label: "Date (ex : Nov. 2026)", widget: string }
+              - { name: team, label: "Équipe", widget: string }
+              - { name: rank, label: "Classement (ex : 12e / 300)", widget: string }
+              - { name: image, label: "Photo (facultatif, mise en avant)", widget: image, required: false }
+              - { name: caption, label: "Légende de la photo", widget: string, required: false }
+          - name: categories
+            label: "Niveau par catégorie"
+            label_singular: "catégorie"
+            widget: list
+            summary: "{{fields.name}} : {{fields.level}}%"
+            fields:
+              - { name: name, label: "Catégorie", widget: string }
+              - { name: level, label: "Niveau (0 à 100)", widget: number, value_type: int, min: 0, max: 100 }
+
+      # ---------------- WRITEUPS ----------------
+      - name: writeups
+        label: "Writeups"
+        file: "content/writeups.json"
+        fields:
+          - name: writeups
+            label: "Writeups"
+            label_singular: "writeup"
+            widget: list
+            summary: "[{{fields.category}}] {{fields.title}}"
+            fields:
+              - { name: title, label: "Titre", widget: string }
+              - { name: ctf, label: "CTF", widget: string }
+              - { name: category, label: "Catégorie", widget: select, options: [Web, Forensics, Crypto, OSINT, Reverse, Pwn, Misc] }
+              - { name: difficulty, label: "Difficulté", widget: select, options: [Facile, Moyen, Difficile] }
+              - { name: date, label: "Date", widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD" }
+              - { name: body, label: "Contenu du writeup (images et code acceptés)", widget: markdown, required: false }
+              - { name: url, label: "OU lien externe (si le writeup est ailleurs)", widget: string, required: false }
